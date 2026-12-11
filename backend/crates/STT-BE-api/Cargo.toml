@@ -1,0 +1,62 @@
+# Author: ahura
+[package]
+name = "stt-be-api"
+version.workspace = true
+authors.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+async-trait = { workspace = true }
+axum = { workspace = true }
+axum-extra = { workspace = true }
+base64 = { workspace = true }
+blake3 = { workspace = true }
+bytes = { workspace = true }
+chrono = { workspace = true }
+dashmap = { workspace = true }
+ed25519-dalek = { workspace = true }
+futures-util = { workspace = true }
+hex = { workspace = true }
+http = { workspace = true }
+http-body-util = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+sqlx = { workspace = true }
+stt-be-contracts = { path = "../STT-BE-contracts" }
+stt-be-domain = { path = "../STT-BE-domain" }
+stt-be-infra = { path = "../STT-BE-infra" }
+subtle = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+url = { workspace = true }
+utoipa = { workspace = true }
+uuid = { workspace = true }
+zeroize = { workspace = true }
+
+[build-dependencies]
+blake3 = { workspace = true }
+ed25519-dalek = { workspace = true }
+hex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+aes-gcm = { workspace = true }
+hex = { workspace = true }
+http-body-util = { workspace = true }
+sha2 = { workspace = true }
+stt-be-worker = { path = "../STT-BE-worker" }
+tempfile = { workspace = true }
+tokio-tungstenite = "0.29"
+tower = { workspace = true }

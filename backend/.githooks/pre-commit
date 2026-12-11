@@ -1,0 +1,5 @@
+#!/bin/sh
+# Author: ahura
+set -e
+cargo run --quiet -p stt-be-seal -- verify
+python3 scripts/seo_and_hygiene_audit.py

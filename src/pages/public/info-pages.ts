@@ -59,9 +59,9 @@ export function createPrivacyPage(): HTMLElement {
 }
 
 export function createTermsPage(): HTMLElement {
-  const container = createElement('div', { className: 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8 bg-white my-8 rounded-2xl border border-gray-200 shadow-sm' });
+  const container = createElement('div', { className: 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 space-y-8 bg-white my-8 rounded-2xl border border-gray-200 shadow-sm' });
   container.innerHTML = `
-    <div class="border-b border-gray-100 pb-4 space-y-2">
+    <div class="border-b border-gray-100 pb-4 flex flex-col items-start gap-4">
       <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-md">پیش‌نویس جهت بررسی حقوقی</span>
       <h1 class="text-3xl font-bold text-brand-evergreen">شرایط و قوانین استفاده خدمات</h1>
     </div>

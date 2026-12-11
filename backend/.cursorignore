@@ -1,0 +1,8 @@
+# Author: ahura
+INTEGRITY.pubkey
+INTEGRITY.manifest.json
+STT-BE.vault.aes256
+*.key
+*.pem
+.env
+.env.*

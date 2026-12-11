@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 
+const apiTarget = process.env.VITE_API_URL || 'http://127.0.0.1:3000';
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -13,7 +15,22 @@ export default defineConfig({
     emptyOutDir: true,
   },
   server: {
-    port: 3000,
+    port: 3001,
     open: false,
+    proxy: {
+      '/api': {
+        target: apiTarget,
+        changeOrigin: false,
+        ws: true,
+      },
+      '/media': {
+        target: apiTarget,
+        changeOrigin: false,
+      },
+      '/health': {
+        target: apiTarget,
+        changeOrigin: false,
+      },
+    },
   },
 });

@@ -10,6 +10,7 @@ import { User, OrganizationMembership } from '../../types/auth';
 import { NavigationItem } from '../../types/navigation';
 import { createSidebar, createMobileNavigationDrawer } from './sidebar';
 import { createDashboardHeader } from './header';
+import { authService } from '../../services/auth-service';
 import { createDemoSwitcherModal } from './demo-switcher-modal';
 
 export interface DashboardLayoutOptions {
@@ -26,6 +27,7 @@ export class DashboardLayout {
   private rootEl: HTMLElement;
   private sidebarContainerEl: HTMLElement;
   private mainWrapperEl: HTMLElement;
+  private bannerEl: HTMLElement;
   private headerContainerEl: HTMLElement;
   private contentViewportEl: HTMLElement;
   private modalContainerEl: HTMLElement;
@@ -66,8 +68,8 @@ export class DashboardLayout {
       }`,
     });
 
-    // Top Demo Banner
-    const demoBanner = this.createDemoBanner();
+    // Top Status/Demo Banner
+    this.bannerEl = this.createDemoBanner();
 
     this.headerContainerEl = createElement('div', { className: 'w-full shrink-0' });
     this.contentViewportEl = createElement('main', {
@@ -77,7 +79,7 @@ export class DashboardLayout {
 
     this.contentViewportEl.append(pageGuide(this.membership,this.currentPath),this.content);
 
-    this.mainWrapperEl.appendChild(demoBanner);
+    this.mainWrapperEl.appendChild(this.bannerEl);
     this.mainWrapperEl.appendChild(this.headerContainerEl);
     this.mainWrapperEl.appendChild(this.contentViewportEl);
 
@@ -120,6 +122,10 @@ export class DashboardLayout {
 
     this.renderSidebar();
     this.renderHeader();
+
+    const freshBanner = this.createDemoBanner();
+    this.bannerEl.replaceWith(freshBanner);
+    this.bannerEl = freshBanner;
 
     clearElement(this.contentViewportEl);
     this.contentViewportEl.className =
@@ -199,6 +205,10 @@ export class DashboardLayout {
 
   private createDemoBanner(): HTMLElement {
     const banner = createElement('div', { className: 'sepehr-demo-banner compact-demo-banner' });
+    if (!authService.isDemoSession()) {
+      banner.append(createElement('span', { textContent: 'متصل به هسته مرکزی و پایگاه داده سپهر · نشست امن فعال' }));
+      return banner;
+    }
     banner.append(createElement('span', { textContent: 'محیط آزمایشی · اطلاعات فقط در این مرورگر ذخیره می‌شوند' }));
     const switcher = createElement('button', { textContent: 'تغییر نقش دمو', attributes: { type: 'button' } });
     switcher.addEventListener('click', () => this.openDemoModal());

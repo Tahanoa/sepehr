@@ -1,0 +1,346 @@
+{
+  "schema_version": 2,
+  "project": "STT-BE",
+  "author": "ahura",
+  "file_count": 84,
+  "merkle_root_blake3": "b4b426ceab30fbcf404a4124e29e19440b42377afdc12c3788ee4fb8fdef2854",
+  "ed25519_signature_hex": "06312d49b62047d0c15dd2547d9b2eb66d565cf59a4c85fc6b28a4fe3035130a838df42ff941cc86ce74e3a45b4261aa435e980aa80fc8ba2f7df5a881f0bd08",
+  "files": {
+    "Cargo.toml": {
+      "blake3": "2545671f8e9668b7e01e96a6ec0999392fa8f774e9328bed7297d0794dcc0c5e",
+      "bytes": 2118
+    },
+    "crates/STT-BE-api/Cargo.toml": {
+      "blake3": "8153b52edcae09739ade7efaa97c141574aae2f4dc784bf3dfa0bde1b37aede3",
+      "bytes": 1727
+    },
+    "crates/STT-BE-api/build.rs": {
+      "blake3": "f74c810d31852c5acc41b19c997008860f377baa495e34a94220cf5c7c6f608c",
+      "bytes": 5566
+    },
+    "crates/STT-BE-api/src/app.rs": {
+      "blake3": "6ba3159115c740ace97f6729c2c91d7ddea52e399149b166a76afc8623cb16b4",
+      "bytes": 7311
+    },
+    "crates/STT-BE-api/src/config.rs": {
+      "blake3": "45ada2299d9f182069084a804785cfb3b9203c3632f8d797a306e8d25ba58075",
+      "bytes": 1293
+    },
+    "crates/STT-BE-api/src/error.rs": {
+      "blake3": "3bee567b839c1f0eb414868587e1550ca328c0286302fcf0ef140723372213dd",
+      "bytes": 3649
+    },
+    "crates/STT-BE-api/src/handlers/auth.rs": {
+      "blake3": "f649ac235a907a6b87420b7d50e1c376fd47f02dd890603b8bf633e7f1e8d53f",
+      "bytes": 16548
+    },
+    "crates/STT-BE-api/src/handlers/chat.rs": {
+      "blake3": "c1dc3a5b226d062faefa01259c6862bf810e36100b7260134f0fe431bf296244",
+      "bytes": 15304
+    },
+    "crates/STT-BE-api/src/handlers/education.rs": {
+      "blake3": "5f9ce38b5f39951acd24d49cc3c0408b6e3a9eef64c47bead4ac518efa7b036c",
+      "bytes": 8679
+    },
+    "crates/STT-BE-api/src/handlers/extensions.rs": {
+      "blake3": "d445e556247fe82a12dd941975676c07b6c90dacac07a72f1b576e6ab68482ec",
+      "bytes": 5766
+    },
+    "crates/STT-BE-api/src/handlers/health.rs": {
+      "blake3": "76384401629df05c5736338cb5333c11a85542813831ce139c1f1dde225c2091",
+      "bytes": 880
+    },
+    "crates/STT-BE-api/src/handlers/mappers.rs": {
+      "blake3": "a8928b7421cb2b13e39426e08682abaf41658b92c85d078cd51026c0175d68aa",
+      "bytes": 9513
+    },
+    "crates/STT-BE-api/src/handlers/media.rs": {
+      "blake3": "1762009aed7f04c05d2c2eab64c0ced68ef9b71ee1841694c0b281eca41e033c",
+      "bytes": 21513
+    },
+    "crates/STT-BE-api/src/handlers/mod.rs": {
+      "blake3": "9591f47927d90850c13dcd97f252a8c193d2819dbc109cd7db8c678b8bf88e5b",
+      "bytes": 159
+    },
+    "crates/STT-BE-api/src/handlers/orgs.rs": {
+      "blake3": "e1b0bf0d05803ccf5175b309b4cd10c24450655dd37aa605d3f0982148969374",
+      "bytes": 13330
+    },
+    "crates/STT-BE-api/src/handlers/seo.rs": {
+      "blake3": "a14de5493096b0e608fbc1507997f05517496c71943f5cd56d73709405122ee0",
+      "bytes": 20257
+    },
+    "crates/STT-BE-api/src/lib.rs": {
+      "blake3": "ad65f9c91690081a33c4b8714f2376d77b097b719193b3fff95f3c282009921a",
+      "bytes": 162
+    },
+    "crates/STT-BE-api/src/main.rs": {
+      "blake3": "236d27b37979087712e0c79a342e8961657b0c6c17711070a601b58f7bd039bc",
+      "bytes": 6371
+    },
+    "crates/STT-BE-api/src/middleware/auth.rs": {
+      "blake3": "923b775c2839e08d3d3f0fde6f9aa6908a70dfe392a5beeb5b9f7d8b1e445ab3",
+      "bytes": 6097
+    },
+    "crates/STT-BE-api/src/middleware/fortress.rs": {
+      "blake3": "e2ac2823db78ca9188052c5f4728591ede9b2aa2d7bbc816a563e7e5edfade45",
+      "bytes": 8763
+    },
+    "crates/STT-BE-api/src/middleware/idempotency.rs": {
+      "blake3": "827c3f41b81034267ee352f810f0aad1b4078149a07306de1bc4e9f4478d3297",
+      "bytes": 3848
+    },
+    "crates/STT-BE-api/src/middleware/mod.rs": {
+      "blake3": "a9adb509280a21e5a87e999c7cba79f0d8f14fbd31570ed13343c0b19c781e76",
+      "bytes": 136
+    },
+    "crates/STT-BE-api/src/middleware/rate_limit.rs": {
+      "blake3": "3f60caa4bef1a6510ede419280709d90aa65228da17f7022d5f827a26def08a5",
+      "bytes": 1012
+    },
+    "crates/STT-BE-api/src/middleware/request_id.rs": {
+      "blake3": "4ac55c59753db83a580987cff0119d700d637a9dd32677deb1764857e07b5f35",
+      "bytes": 793
+    },
+    "crates/STT-BE-api/src/middleware/security_headers.rs": {
+      "blake3": "0239d9b838607f001c39965f1df537f618bc1765b367d83ddee55d90c951bdce",
+      "bytes": 1535
+    },
+    "crates/STT-BE-api/src/openapi.rs": {
+      "blake3": "6950351b7feaa39a11397274ac743e447a136e5eda55c986f24a6d0d6dd81cd6",
+      "bytes": 5411
+    },
+    "crates/STT-BE-api/src/state.rs": {
+      "blake3": "90e3cc9c67e794bd932145cf786c685997645bba77a6d7c8bc5e0e345dcf2308",
+      "bytes": 1919
+    },
+    "crates/STT-BE-api/src/telemetry.rs": {
+      "blake3": "557cdb0ffc2da0f1bacfb527964bbfaf9bb20c77befe74b41726cdabd7d91a50",
+      "bytes": 5123
+    },
+    "crates/STT-BE-api/src/ws.rs": {
+      "blake3": "60dc7b27f915d63c3cd29689917fb61eddd2ca4513f1d807ebca94113619adc6",
+      "bytes": 9301
+    },
+    "crates/STT-BE-api/tests/phase1_identity_security.rs": {
+      "blake3": "68b1b2e4914b5adf572765e0f1ebd6a425d59e7305311abad126b5793c2c18a9",
+      "bytes": 20414
+    },
+    "crates/STT-BE-api/tests/phase2_education_and_realtime_chat.rs": {
+      "blake3": "382a62bd45af5eda2a5fd9b9ed70f56d9546cdc9e4980ab92ab918dab54d2873",
+      "bytes": 23800
+    },
+    "crates/STT-BE-api/tests/phase3_vod_pipeline_and_playback.rs": {
+      "blake3": "16997c20070b6e0c0aa16455f48e18efca8225c9c72a80f82850fb3e8b15130e",
+      "bytes": 24029
+    },
+    "crates/STT-BE-api/tests/phase4_pilot_readiness_and_extensions.rs": {
+      "blake3": "e2b0974ff098b9b1eb0baf035ffad4a70c2394d8006d7a4a438c2dd2fd2a9d70",
+      "bytes": 21296
+    },
+    "crates/STT-BE-api/tests/phase5_fortress_streaming_and_seo.rs": {
+      "blake3": "b0ecdaf8d3b657a7ee03f8dabca0ec2b0f882a185ec82cfb8cd0fca5eb435f42",
+      "bytes": 29043
+    },
+    "crates/STT-BE-contracts/Cargo.toml": {
+      "blake3": "3d4345f248a992bff7911262e021ccabeb5d6a9b0dd16924a98dc66504706c80",
+      "bytes": 375
+    },
+    "crates/STT-BE-contracts/src/auth.rs": {
+      "blake3": "b9ce77a057514e924d823e5902864ed01a2b760fd99f21d3e8da0377d4f35948",
+      "bytes": 4790
+    },
+    "crates/STT-BE-contracts/src/chat.rs": {
+      "blake3": "f869dcf4888b58b92635d9133a53e49e130b38afc29f2eb0fc49808ff76c0720",
+      "bytes": 2416
+    },
+    "crates/STT-BE-contracts/src/education.rs": {
+      "blake3": "f9e724eb6fd9d5d4766e40675dec12e21c3c78c3a20d548bb50129342db88d95",
+      "bytes": 1826
+    },
+    "crates/STT-BE-contracts/src/error.rs": {
+      "blake3": "372afd4cb45b6bc01bd44305636a38cd3e7d4ebec9c521e3caf50b8b0eb229f4",
+      "bytes": 1074
+    },
+    "crates/STT-BE-contracts/src/extensions.rs": {
+      "blake3": "642d5ec99faf3f725c16c8f9287dd3da567cef379e728be6c1ff5068996c9639",
+      "bytes": 817
+    },
+    "crates/STT-BE-contracts/src/lib.rs": {
+      "blake3": "5fec78e7835081a059fbf898513e8f6f7ffbb2f51f21330d7dd80cdf3c428b2f",
+      "bytes": 127
+    },
+    "crates/STT-BE-contracts/src/media.rs": {
+      "blake3": "0791ea8f01ada5af31a03279bf7943369e0471aa2faceffbc91b107c41888b63",
+      "bytes": 3022
+    },
+    "crates/STT-BE-contracts/src/seo.rs": {
+      "blake3": "ea9eac8233700d2a23ca6568c4544f49dfb0115193f240812740281e7fb3d703",
+      "bytes": 971
+    },
+    "crates/STT-BE-domain/Cargo.toml": {
+      "blake3": "9651b4cfd1524b7d0140be135f5fcd55945efbb0e7f85192b52fbe23c1dbe21f",
+      "bytes": 372
+    },
+    "crates/STT-BE-domain/src/chat_rules.rs": {
+      "blake3": "32a05d77a89b6a4c2a3fa5e766f928e4cab0d65e918aa659774850de66344b0d",
+      "bytes": 1847
+    },
+    "crates/STT-BE-domain/src/entities.rs": {
+      "blake3": "9ba739ed7fd0a4a5f505d8f8362bc95a3082121a68947c4575720753517d4697",
+      "bytes": 6928
+    },
+    "crates/STT-BE-domain/src/error.rs": {
+      "blake3": "c0f85d2d04aec36212bb95578ae4eb0e9e87e0216617d39fc35683e75f51002f",
+      "bytes": 630
+    },
+    "crates/STT-BE-domain/src/ids.rs": {
+      "blake3": "4d4599dec5745b411d0994e039880f592326c877cccf0969b61e4df49a234790",
+      "bytes": 178
+    },
+    "crates/STT-BE-domain/src/lib.rs": {
+      "blake3": "448f4188523cd5d010e46e362f9c5b6546a33f44b3c15aeffd09979e03d741ea",
+      "bytes": 137
+    },
+    "crates/STT-BE-domain/src/media_fsm.rs": {
+      "blake3": "ddbcdcac69b6c4d50760e58195bd5061613a075197fd2f2337553c99235cd694",
+      "bytes": 7643
+    },
+    "crates/STT-BE-domain/src/policy.rs": {
+      "blake3": "d54961644fcdb3c73cdf743a945fb33a8cb622db1f32492ce9c6cbcf0e983a6b",
+      "bytes": 7546
+    },
+    "crates/STT-BE-domain/src/validated.rs": {
+      "blake3": "124d5608173c724ad5f4431148143f647945e983309a7bb2697675eb86ac3f33",
+      "bytes": 4459
+    },
+    "crates/STT-BE-infra/Cargo.toml": {
+      "blake3": "47868c38811e70b7e79fc706b7abcef31e6cfd44d62dd5d1a3f8c992edb7699e",
+      "bytes": 958
+    },
+    "crates/STT-BE-infra/src/crypto.rs": {
+      "blake3": "d16ed5827a4bf21a156b4777b6d6716934093336d28f2d5e8dea93fcc770aae8",
+      "bytes": 13729
+    },
+    "crates/STT-BE-infra/src/envelope.rs": {
+      "blake3": "861750c847e99a1d4f1e8f68c03e8180abeeb0d01308a4e8d6af3794b875b5e8",
+      "bytes": 10162
+    },
+    "crates/STT-BE-infra/src/error.rs": {
+      "blake3": "fd80258d7bd04177ef049f99aa13428bdb1e0619f96045ef102dd01796fbbfcb",
+      "bytes": 886
+    },
+    "crates/STT-BE-infra/src/lib.rs": {
+      "blake3": "044ca5a8c75ad438a3bc58fa2601122a021c3e7adeb9ce0c143b9c08e8761456",
+      "bytes": 189
+    },
+    "crates/STT-BE-infra/src/live_adapter.rs": {
+      "blake3": "9a8162c7fc3bfc5b974244ae6c8467b57509ee20c75fada6d71cd262491c0c9a",
+      "bytes": 2924
+    },
+    "crates/STT-BE-infra/src/media_pipeline.rs": {
+      "blake3": "6e7923fc470c95f2275c49c0b289b917a58bc190da9e2b662192500137071406",
+      "bytes": 16919
+    },
+    "crates/STT-BE-infra/src/queue.rs": {
+      "blake3": "8d466ab16973e45a7ad75510da863ae41fa1fe0f8f2a453ee3260d50428b9c93",
+      "bytes": 19096
+    },
+    "crates/STT-BE-infra/src/repos/education_chat.rs": {
+      "blake3": "2c629535ade868a6f5d328e14fb850b181828b4ed60594cec50255727adb21f5",
+      "bytes": 50230
+    },
+    "crates/STT-BE-infra/src/repos/identity.rs": {
+      "blake3": "c229249c247704c385141c4bd75638893c5c97100a969d2a069103b59403d804",
+      "bytes": 71578
+    },
+    "crates/STT-BE-infra/src/repos/media.rs": {
+      "blake3": "b59b1272917bf4876f1e2481ecea0f413f992050599fe08f817d6e87fe9e3731",
+      "bytes": 21331
+    },
+    "crates/STT-BE-infra/src/repos/mod.rs": {
+      "blake3": "c5a030ce09e7471fac7234b611bd839a8caaabf020a77064963062150ae59ea6",
+      "bytes": 74
+    },
+    "crates/STT-BE-infra/src/ssrf.rs": {
+      "blake3": "8deb02e6376889c8a2f63e1b7c4da78a1eb2d76b35d628e9227a705536090f0e",
+      "bytes": 3714
+    },
+    "crates/STT-BE-infra/src/storage.rs": {
+      "blake3": "c94fcecadde60861152a055ec2fe0c2ab85aac824c432649cae9d96a907a1faf",
+      "bytes": 2191
+    },
+    "crates/STT-BE-infra/src/tokens.rs": {
+      "blake3": "cba5f2575805e2ba8c6812d7aafe6faa3f59524cef4f772db248291d6e744536",
+      "bytes": 6553
+    },
+    "crates/STT-BE-seal/Cargo.toml": {
+      "blake3": "c04000412aab22dde6aa1f5c8c52262ec15889fedaf4a50f1dfb663f22b7eef1",
+      "bytes": 550
+    },
+    "crates/STT-BE-seal/src/main.rs": {
+      "blake3": "6406ac692a35003456d13ecdb5ffff713003eaca8215fd2d53a75a350e8bc3f1",
+      "bytes": 22458
+    },
+    "crates/STT-BE-worker/Cargo.toml": {
+      "blake3": "274d606f2365b83c0f95cd1d50b0f4182b710614bea1fbc01b68e59e901891a5",
+      "bytes": 927
+    },
+    "crates/STT-BE-worker/build.rs": {
+      "blake3": "363384e8aa95933131180ae3a94bff305664f38c8a4da9fd1b80c5d1526646cc",
+      "bytes": 2090
+    },
+    "crates/STT-BE-worker/src/lib.rs": {
+      "blake3": "c895b21eaea04b43fc6ece4ba243a2a689dfd0066c8c14d9f8c2d6e78397cff4",
+      "bytes": 6356
+    },
+    "crates/STT-BE-worker/src/main.rs": {
+      "blake3": "298658374f4a20d18807f57e440eb9ab9a90ed9647fa1817fa667f124e691420",
+      "bytes": 4896
+    },
+    "crates/STT-BE-worker/src/pipelines.rs": {
+      "blake3": "3d8cc1919e8bd13b560c11d2baa2c2baf60169ebcc436194d9b39e11ed99e9fd",
+      "bytes": 12418
+    },
+    "crates/STT-BE-worker/tests/phase0_spike.rs": {
+      "blake3": "8ebf3712ea634648fef2c0ee92da42e2b576a759baf6c20b61a78dba66553ecd",
+      "bytes": 10292
+    },
+    "deny.toml": {
+      "blake3": "be97988960cbc0351f60a7d9c4d7bb7795215d8bb35d776c7e33d685e9ace218",
+      "bytes": 425
+    },
+    "migrations/0001_identity_and_tenancy.sql": {
+      "blake3": "d6a2c92dbbf658d9a95a3f131bb26c3b202e1648e83804fb8868a963a6f6cff0",
+      "bytes": 5593
+    },
+    "migrations/0002_education_and_chat.sql": {
+      "blake3": "9d90b054b61538734cb2f1c654fce239f7bf1a9a1ba4305ffcf91957605beca6",
+      "bytes": 4471
+    },
+    "migrations/0003_media_assets.sql": {
+      "blake3": "e89506c2d2ea35ce0e81d8728c415aeaf7972f9591144f8cb57359e327f33f5a",
+      "bytes": 1793
+    },
+    "migrations/0004_post_mvp_live_sessions.sql": {
+      "blake3": "2a3d55efe19cc31761900b09d39f31cde1a07eb9620858a5edd4d73bdde30d21",
+      "bytes": 1746
+    },
+    "migrations/0005_fortress_security.sql": {
+      "blake3": "fd02a3d1c239b4ca1bdf77ddd63420cfb394d4166a8282ad7eadbe8e9d978887",
+      "bytes": 4886
+    },
+    "sdk/STT-BE-client/package.json": {
+      "blake3": "c623ae8151073fe37ddbdf88b0bef98c7151d8fa994853b4c9ae6c66f51c85fe",
+      "bytes": 232
+    },
+    "sdk/STT-BE-client/src/client.ts": {
+      "blake3": "f341c1b176870b4d2dda7d5a3aed62d89a2f3e6fcc91784fa90920b467f046eb",
+      "bytes": 9518
+    },
+    "sdk/STT-BE-client/tsconfig.json": {
+      "blake3": "d5902d0a18ff48d901ac4df57f0a092ca895d13af7493daac11ace78cf13a68e",
+      "bytes": 276
+    }
+  }
+}

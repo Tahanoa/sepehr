@@ -53,6 +53,7 @@ export interface OrganizationMembership {
   organizationId: string;
   organization: Organization;
   role: Role;
+  backendRole?: 'org_admin' | 'instructor' | 'learner' | 'guardian' | 'platform_operator';
   status: 'active' | 'inactive';
   title?: string;
   department?: string;

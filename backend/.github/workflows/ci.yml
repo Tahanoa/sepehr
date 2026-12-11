@@ -1,0 +1,42 @@
+# Author: ahura
+name: STT-BE Fortress CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Install FFmpeg for VOD low-bandwidth CMAF tests
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg python3
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Check clippy lints
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Run unit, security, streaming, and SEO test suites
+        run: cargo test --workspace
+
+      - name: Run codebase hygiene, attribution, and SEO audit
+        run: python3 scripts/seo_and_hygiene_audit.py
+
+      - name: Verify Ed25519 cryptographic source integrity seal
+        run: cargo run -p stt-be-seal -- verify
+
+      - name: Build hardened release binaries
+        run: cargo build --release --workspace --bins

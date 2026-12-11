@@ -1,0 +1,35 @@
+{
+  "defaultAction": "SCMP_ACT_ERRNO",
+  "defaultErrnoRet": 1,
+  "archMap": [
+    {
+      "architecture": "SCMP_ARCH_X86_64",
+      "subArchitectures": ["SCMP_ARCH_X86", "SCMP_ARCH_X32"]
+    },
+    {
+      "architecture": "SCMP_ARCH_AARCH64",
+      "subArchitectures": ["SCMP_ARCH_ARM"]
+    }
+  ],
+  "syscalls": [
+    {
+      "names": [
+        "accept4", "bind", "brk", "clock_gettime", "clone3", "close", "connect",
+        "epoll_create1", "epoll_ctl", "epoll_pwait", "eventfd2", "exit", "exit_group",
+        "fcntl", "fstat", "futex", "getcwd", "getpeername", "getpid", "getrandom",
+        "getsockname", "getsockopt", "gettid", "lseek", "madvise", "memfd_create",
+        "mmap", "mprotect", "munmap", "nanosleep", "newfstatat", "openat", "pipe2",
+        "poll", "pread64", "prlimit64", "pwrite64", "read", "recvfrom", "recvmsg",
+        "renameat2", "restart_syscall", "rseq", "rt_sigaction", "rt_sigprocmask",
+        "rt_sigreturn", "sched_getaffinity", "sched_yield", "sendmsg", "sendto",
+        "set_robust_list", "setsockopt", "shutdown", "sigaltstack", "socket",
+        "statx", "unlinkat", "write", "writev"
+      ],
+      "action": "SCMP_ACT_ALLOW"
+    },
+    {
+      "names": ["ptrace", "mount", "umount2", "bpf", "kexec_load", "kexec_file_load", "init_module", "finit_module"],
+      "action": "SCMP_ACT_KILL_PROCESS"
+    }
+  ]
+}

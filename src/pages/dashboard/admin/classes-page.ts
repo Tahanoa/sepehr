@@ -10,6 +10,8 @@ import { OrganizationMembership } from '../../../types/auth';
 import { ClassSchedule, SchoolClass, WeekDay } from '../../../types/school';
 import { createElement } from '../../../utils/dom';
 import { schoolStore } from '../../../services/school-store';
+import { authService } from '../../../services/auth-service';
+import { apiClient, BackendClassDto, BackendCourseDto } from '../../../services/api-client';
 import { Modal } from '../../../components/modal';
 import { showToast } from '../../../components/toast';
 import { getDashboardIcon } from '../../../components/dashboard/icons';
@@ -42,12 +44,78 @@ function readSchedule(form: HTMLFormElement): ClassSchedule | null {
 export function createClassesPage(membership: OrganizationMembership): HTMLElement {
   const rootWrapper = createElement('div', { className: 'space-y-6 dir-rtl animate-fade-in' });
   const orgId = membership.organizationId;
+  const isBackendMode = !authService.isDemoSession();
+  let backendCourses: BackendCourseDto[] = [];
+  let backendClasses: SchoolClass[] | null = null;
+  let backendLoadError: string | null = null;
+  let loadController: AbortController | null = null;
+  let disposed = false;
+
+  const mapBackendClass = (c: BackendClassDto, coursesById: Map<string, BackendCourseDto>): SchoolClass => {
+    const course = coursesById.get(c.course_id);
+    return {
+      id: c.id,
+      organizationId: c.organization_id,
+      code: c.id.slice(0, 8).toUpperCase(),
+      name: c.title,
+      gradeLevel: course?.title || (c.status === 'active' ? 'فعال در سرور' : c.status),
+      capacity: 30,
+      studentCount: 0,
+      roomNumber: 'سرور',
+      homeroomTeacherId: c.instructor_user_id || '',
+      homeroomTeacherName: c.instructor_user_id ? `شناسه مدرس: ${c.instructor_user_id.slice(0, 8)}` : 'تعیین نشده',
+    };
+  };
+
+  const loadFromBackend = async () => {
+    if (!isBackendMode || disposed) return;
+    loadController?.abort();
+    loadController = new AbortController();
+    try {
+      const [allCourses, allClasses] = await Promise.all([
+        apiClient.listAllCourses(orgId, loadController.signal),
+        apiClient.listAllClasses(orgId, loadController.signal),
+      ]);
+      if (disposed) return;
+      backendCourses = allCourses;
+      const coursesById = new Map(allCourses.map((course) => [course.id, course]));
+      backendClasses = allClasses.map((cls) => mapBackendClass(cls, coursesById));
+      backendLoadError = null;
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return;
+      backendLoadError = (err as Error).message || 'خطا در دریافت لیست کلاس‌ها از سرور.';
+    }
+    if (!disposed) render();
+  };
+
+  if (isBackendMode && typeof MutationObserver !== 'undefined') {
+    const observer = new MutationObserver(() => {
+      if (!rootWrapper.isConnected) {
+        disposed = true;
+        loadController?.abort();
+        observer.disconnect();
+      }
+    });
+    queueMicrotask(() => {
+      if (rootWrapper.parentElement) {
+        observer.observe(rootWrapper.parentElement, { childList: true });
+      }
+    });
+  }
 
   const render = () => {
     rootWrapper.innerHTML = '';
 
-    const classes = schoolStore.getClasses(orgId);
+    const classes = isBackendMode && backendClasses !== null ? backendClasses : schoolStore.getClasses(orgId);
     const students = schoolStore.getStudents(orgId);
+
+    if (backendLoadError) {
+      const errBanner = createElement('div', {
+        className: 'p-3 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs font-bold',
+        textContent: backendLoadError,
+      });
+      rootWrapper.appendChild(errBanner);
+    }
 
     // Header Row
     const headerRow = createElement('div', {
@@ -169,47 +237,105 @@ export function createClassesPage(membership: OrganizationMembership): HTMLEleme
 
   const openAddClassModal = () => {
     const staff = schoolStore.getStaff(orgId);
+    const currentUser = authService.getCurrentUser();
     const form = createElement('form', { className: 'space-y-3.5 dir-rtl text-xs text-gray-800' });
 
-    form.innerHTML = `
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block font-bold mb-1">کد شناسه کلاس *</label>
-          <input type="text" id="cls-code" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs font-mono" placeholder="مثال: CLS-102" />
+    if (isBackendMode) {
+      const courseOptions = backendCourses
+        .map((c) => `<option value="${c.id}">${c.title}</option>`)
+        .join('');
+      const currentUserOption =
+        currentUser && (membership.role === 'school_admin' || membership.role === 'institute_admin' || membership.role === 'teacher' || membership.role === 'instructor')
+          ? `<option value="${currentUser.id}">${currentUser.name} (کاربر فعلی)</option>`
+          : '';
+      form.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">دوره آموزشی (Course) *</label>
+            <select id="cls-course-id" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs">
+              ${courseOptions}
+              <option value="__new__">+ ایجاد دوره جدید…</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-bold mb-1">نام/عنوان کلاس *</label>
+            <input type="text" id="cls-name" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs" placeholder="مثال: ۱۰/۲ تجربی" />
+          </div>
         </div>
-        <div>
-          <label class="block font-bold mb-1">نام/عنوان کلاس *</label>
-          <input type="text" id="cls-name" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs" placeholder="مثال: ۱۰/۲ تجربی" />
+        <div id="cls-new-course-wrap" class="${backendCourses.length > 0 ? 'hidden' : ''}">
+          <label class="block font-bold mb-1">عنوان دوره جدید *</label>
+          <input type="text" id="cls-grade" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs" placeholder="مثال: حسابان و ریاضی" />
         </div>
-      </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">مدرس کلاس (اختیاری)</label>
+            <select id="cls-teacher" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs">
+              <option value="">تعیین نشده</option>
+              ${currentUserOption}
+              <option value="__uuid__">ورود دستی شناسه UUID مدرس…</option>
+            </select>
+          </div>
+          <div id="cls-instructor-uuid-wrap" class="hidden">
+            <label class="block font-bold mb-1">شناسه UUID مدرس در سازمان</label>
+            <input type="text" id="cls-instructor-uuid" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs font-mono" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" />
+          </div>
+        </div>
+      `;
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block font-bold mb-1">پایه تحصیلی *</label>
-          <input type="text" id="cls-grade" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs" placeholder="مثال: پایه دهم" />
-        </div>
-        <div>
-          <label class="block font-bold mb-1">معلم/دبیر راهنما</label>
-          <select id="cls-teacher" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs">
-            <option value="">انتخاب نشده</option>
-            ${staff.map((st) => `<option value="${st.id}">${st.fullName} (${st.roleTitle})</option>`).join('')}
-          </select>
-        </div>
-      </div>
+      const courseSelectEl = form.querySelector<HTMLSelectElement>('#cls-course-id');
+      const newCourseWrap = form.querySelector<HTMLElement>('#cls-new-course-wrap');
+      courseSelectEl?.addEventListener('change', () => {
+        if (!newCourseWrap) return;
+        newCourseWrap.classList.toggle('hidden', courseSelectEl.value !== '__new__');
+      });
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div>
-          <label class="block font-bold mb-1">حداکثر ظرفیت کلاس *</label>
-          <input type="number" id="cls-capacity" value="30" min="5" max="50" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs font-mono" />
+      const teacherSelectEl = form.querySelector<HTMLSelectElement>('#cls-teacher');
+      const uuidWrap = form.querySelector<HTMLElement>('#cls-instructor-uuid-wrap');
+      teacherSelectEl?.addEventListener('change', () => {
+        if (!uuidWrap) return;
+        uuidWrap.classList.toggle('hidden', teacherSelectEl.value !== '__uuid__');
+      });
+    } else {
+      form.innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">کد شناسه کلاس *</label>
+            <input type="text" id="cls-code" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs font-mono" placeholder="مثال: CLS-102" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">نام/عنوان کلاس *</label>
+            <input type="text" id="cls-name" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs" placeholder="مثال: ۱۰/۲ تجربی" />
+          </div>
         </div>
-        <div>
-          <label class="block font-bold mb-1">شماره اتاق/کلاس *</label>
-          <input type="text" id="cls-room" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs font-mono" placeholder="مثال: ۲۰۴" />
-        </div>
-      </div>
-    `;
 
-    form.insertAdjacentHTML('beforeend', scheduleFields());
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">پایه تحصیلی *</label>
+            <input type="text" id="cls-grade" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs" placeholder="مثال: پایه دهم" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">معلم/دبیر راهنما</label>
+            <select id="cls-teacher" class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs">
+              <option value="">انتخاب نشده</option>
+              ${staff.map((st) => `<option value="${st.id}">${st.fullName} (${st.roleTitle})</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold mb-1">حداکثر ظرفیت کلاس *</label>
+            <input type="number" id="cls-capacity" value="30" min="5" max="50" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs font-mono" />
+          </div>
+          <div>
+            <label class="block font-bold mb-1">شماره اتاق/کلاس *</label>
+            <input type="text" id="cls-room" required class="w-full bg-gray-50 border border-gray-300 rounded-xl p-2 text-xs font-mono" placeholder="مثال: ۲۰۴" />
+          </div>
+        </div>
+      `;
+
+      form.insertAdjacentHTML('beforeend', scheduleFields());
+    }
 
     const modal = new Modal({
       title: 'ایجاد کلاس جدید',
@@ -217,8 +343,69 @@ export function createClassesPage(membership: OrganizationMembership): HTMLEleme
       confirmText: 'ایجاد کلاس',
       cancelText: 'انصراف',
       onConfirm: () => {
-        const code = (form.querySelector('#cls-code') as HTMLInputElement).value.trim();
         const name = (form.querySelector('#cls-name') as HTMLInputElement).value.trim();
+
+        if (isBackendMode) {
+          const courseSelect = form.querySelector<HTMLSelectElement>('#cls-course-id');
+          const selectedCourseVal = courseSelect?.value || '__new__';
+          const newCourseTitle = (form.querySelector<HTMLInputElement>('#cls-grade')?.value || '').trim();
+          const teacherVal = form.querySelector<HTMLSelectElement>('#cls-teacher')?.value || '';
+          const customUuid = (form.querySelector<HTMLInputElement>('#cls-instructor-uuid')?.value || '').trim();
+          const instructorUserId =
+            teacherVal === '__uuid__' ? customUuid : teacherVal || null;
+
+          if (!name) {
+            showToast({ title: 'فیلد خالی', message: 'لطفاً عنوان کلاس را وارد کنید.', type: 'warning' });
+            return false;
+          }
+          if (selectedCourseVal === '__new__' && !newCourseTitle) {
+            showToast({ title: 'فیلد خالی', message: 'لطفاً عنوان دوره آموزشی جدید را وارد کنید.', type: 'warning' });
+            return false;
+          }
+          if (
+            instructorUserId &&
+            !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(instructorUserId)
+          ) {
+            showToast({ title: 'شناسه نامعتبر', message: 'شناسه UUID مدرس باید در قالب استاندارد UUID باشد.', type: 'error' });
+            return false;
+          }
+
+          void (async () => {
+            try {
+              let courseId = selectedCourseVal;
+              if (courseId === '__new__') {
+                const existingMatch = backendCourses.find(
+                  (c) => c.title.trim().toLowerCase() === newCourseTitle.toLowerCase(),
+                );
+                if (existingMatch) {
+                  courseId = existingMatch.id;
+                } else {
+                  const createdCourse = await apiClient.createCourse(orgId, newCourseTitle);
+                  backendCourses.push(createdCourse);
+                  courseId = createdCourse.id;
+                }
+              }
+              await apiClient.createClass(orgId, {
+                course_id: courseId,
+                title: name,
+                instructor_user_id: instructorUserId,
+              });
+              showToast({
+                title: 'ثبت در پایگاه داده',
+                message: `کلاس «${name}» با موفقیت در PostgreSQL ذخیره شد.`,
+                type: 'success',
+              });
+              modal.close();
+              await loadFromBackend();
+            } catch (err) {
+              showToast({ title: 'خطای سرور', message: (err as Error).message, type: 'error' });
+              await loadFromBackend();
+            }
+          })();
+          return false;
+        }
+
+        const code = (form.querySelector('#cls-code') as HTMLInputElement).value.trim();
         const gradeLevel = (form.querySelector('#cls-grade') as HTMLInputElement).value.trim();
         const capacity = parseInt((form.querySelector('#cls-capacity') as HTMLInputElement).value, 10) || 30;
         const roomNumber = (form.querySelector('#cls-room') as HTMLInputElement).value.trim();
@@ -388,5 +575,8 @@ export function createClassesPage(membership: OrganizationMembership): HTMLEleme
   };
 
   render();
+  if (isBackendMode) {
+    void loadFromBackend();
+  }
   return rootWrapper;
 }

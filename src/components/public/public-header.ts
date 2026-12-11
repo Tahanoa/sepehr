@@ -41,13 +41,13 @@ export function createPublicHeader(currentPath: string): HTMLElement {
   });
   logoIcon.innerHTML = `<svg class="w-6 h-6 stroke-current fill-none stroke-[2.2]" viewBox="0 0 24 24"><path d="M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9L12 2Z"/></svg>`;
 
-  const logoText = createElement('div', { className: 'flex flex-col' });
+  const logoText = createElement('div', { className: 'flex flex-col gap-1' });
   const brandName = createElement('span', {
     className: 'text-xl font-bold text-brand-evergreen tracking-tight',
     textContent: 'پولاریس',
   });
   const brandSub = createElement('span', {
-    className: 'text-[11px] font-medium text-gray-500 -mt-1',
+    className: 'text-[11px] font-medium text-gray-500',
     textContent: 'طراح بستر مدیریتی سپهر',
   });
   logoText.appendChild(brandName);
@@ -116,15 +116,29 @@ export function createPublicHeader(currentPath: string): HTMLElement {
 
   // Mobile Menu Toggle Button
   const mobileToggleBtn = createElement('button', {
-    attributes: { 'aria-label': 'منوی موبایل' },
-    className: 'md:hidden p-2.5 rounded-xl text-gray-700 hover:bg-gray-100 focus:outline-none',
+    attributes: { type: 'button', 'aria-label': 'منوی موبایل', 'aria-expanded': 'false', 'aria-controls': 'public-mobile-menu' },
+    className: 'md:hidden p-2.5 rounded-xl text-gray-700 hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-brand-evergreen',
   });
   mobileToggleBtn.innerHTML = `<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>`;
 
   // Mobile Drawer
-  const mobileDrawer = createElement('div', {
-    className: 'hidden md:hidden border-t border-gray-100 bg-white px-4 pt-3 pb-6 space-y-3 shadow-lg',
+  const mobileDrawer = createElement('nav', {
+    attributes: { id: 'public-mobile-menu', 'aria-label': 'ناوبری موبایل' },
+    className: 'public-disclosure grid md:hidden shadow-lg',
   });
+  const drawerClip = createElement('div', { className: 'public-disclosure-clip' });
+  const drawerContent = createElement('div', {
+    className: 'public-mobile-menu-content border-t border-gray-100 bg-white px-4 pt-3 pb-6 space-y-3',
+  });
+  drawerClip.append(drawerContent);
+  mobileDrawer.append(drawerClip);
+
+  const setMenuOpen = (open: boolean) => {
+    mobileToggleBtn.setAttribute('aria-expanded', String(open));
+    mobileDrawer.dataset.open = String(open);
+    mobileDrawer.inert = !open;
+  };
+  setMenuOpen(false);
 
   NAV_ITEMS.forEach((item) => {
     const isActive = currentPath === item.path;
@@ -137,10 +151,10 @@ export function createPublicHeader(currentPath: string): HTMLElement {
     });
     link.addEventListener('click', (e) => {
       e.preventDefault();
-      mobileDrawer.classList.add('hidden');
+      setMenuOpen(false);
       window.dispatchEvent(new CustomEvent('polaris-navigate', { detail: item.path }));
     });
-    mobileDrawer.appendChild(link);
+    drawerContent.appendChild(link);
   });
 
   const mobileActions = createElement('div', { className: 'pt-3 border-t border-gray-100 flex flex-col gap-2' });
@@ -151,7 +165,7 @@ export function createPublicHeader(currentPath: string): HTMLElement {
   });
   mLogin.addEventListener('click', (e) => {
     e.preventDefault();
-    mobileDrawer.classList.add('hidden');
+    setMenuOpen(false);
     window.dispatchEvent(new CustomEvent('polaris-navigate', { detail: '/login' }));
   });
 
@@ -162,16 +176,23 @@ export function createPublicHeader(currentPath: string): HTMLElement {
   });
   mReg.addEventListener('click', (e) => {
     e.preventDefault();
-    mobileDrawer.classList.add('hidden');
+    setMenuOpen(false);
     window.dispatchEvent(new CustomEvent('polaris-navigate', { detail: '/register' }));
   });
 
   mobileActions.appendChild(mLogin);
   mobileActions.appendChild(mReg);
-  mobileDrawer.appendChild(mobileActions);
+  drawerContent.appendChild(mobileActions);
 
   mobileToggleBtn.addEventListener('click', () => {
-    mobileDrawer.classList.toggle('hidden');
+    setMenuOpen(mobileDrawer.inert);
+  });
+
+  header.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !mobileDrawer.inert) {
+      setMenuOpen(false);
+      mobileToggleBtn.focus();
+    }
   });
 
   container.appendChild(logoLink);

@@ -1,0 +1,12 @@
+{
+  "name": "@stt-be/client",
+  "version": "1.0.0",
+  "author": "ahura",
+  "private": true,
+  "type": "module",
+  "main": "./dist/client.js",
+  "types": "./dist/client.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  }
+}

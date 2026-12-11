@@ -4,6 +4,8 @@
 
 import { createElement } from '../../utils/dom';
 import { createDemoSwitcherModal } from '../../components/dashboard/demo-switcher-modal';
+import { authService } from '../../services/auth-service';
+import { apiClient, ApiError } from '../../services/api-client';
 
 export function createContactPage(): HTMLElement {
   const container = createElement('div', { className: 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8' });
@@ -163,10 +165,43 @@ export function createLoginPage(): HTMLElement {
     });
   }
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    feedbackArea.className = 'p-3 rounded-xl text-xs font-bold bg-amber-50 border border-amber-200 text-amber-900 block text-center';
-    feedbackArea.textContent = 'دمو: جهت ورود واقعی نیاز به اتصال به بک‌اند احراز هویت می‌باشد.';
+    const userInput = form.querySelector('input[type="text"]') as HTMLInputElement;
+    const passInput = form.querySelector('#login-pass') as HTMLInputElement;
+    const submitBtn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+
+    const usernameOrEmail = userInput?.value.trim() || '';
+    const password = passInput?.value || '';
+
+    if (!usernameOrEmail || !password) {
+      feedbackArea.className = 'p-3 rounded-xl text-xs font-bold bg-red-50 border border-red-200 text-red-900 block text-center';
+      feedbackArea.textContent = 'لطفاً نام کاربری و کلمه عبور را وارد نمایید.';
+      return;
+    }
+
+    submitBtn.disabled = true;
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'در حال اعتبارسنجی با سرور...';
+
+    try {
+      const session = await authService.signIn({ email: usernameOrEmail, password });
+      feedbackArea.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-900 block text-center';
+      feedbackArea.textContent = `ورود با موفقیت انجام شد. خوش آمدید ${session.user.name}`;
+
+      setTimeout(() => {
+        const orgId = session.user.memberships[0]?.organizationId || 'org-101';
+        window.dispatchEvent(new CustomEvent('polaris-navigate', { detail: `/app/${orgId}/overview` }));
+      }, 500);
+    } catch (err) {
+      feedbackArea.className = 'p-3 rounded-xl text-xs font-bold bg-red-50 border border-red-200 text-red-900 block text-center';
+      const baseMsg = (err as Error).message || 'خطایی در ورود رخ داد.';
+      const reqId = err instanceof ApiError && err.requestId ? ` (کد پیگیری: ${err.requestId.slice(0, 8)})` : '';
+      feedbackArea.textContent = `${baseMsg}${reqId}`;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
   });
 
   card.appendChild(form);
@@ -236,10 +271,35 @@ export function createRegisterPage(preselectedPlanId?: string): HTMLElement {
     });
   }
 
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    feedbackArea.className = 'p-4 rounded-xl text-xs font-bold bg-amber-50 border border-amber-200 text-amber-900 block text-center';
-    feedbackArea.textContent = 'دمو: درخواست استعلام سازمان با موفقیت ثبت شد (ایجاد حساب کاربری واقعی نیازمند تایید کارشناس است).';
+    const inputs = form.querySelectorAll<HTMLInputElement>('input[type="text"]');
+    const orgName = inputs[0]?.value.trim() || '';
+    const submitBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+    if (!orgName) {
+      feedbackArea.className = 'p-4 rounded-xl text-xs font-bold bg-red-50 border border-red-200 text-red-900 block text-center';
+      feedbackArea.textContent = 'لطفاً نام موسسه یا مدرسه را وارد نمایید.';
+      return;
+    }
+
+    if (submitBtn) submitBtn.disabled = true;
+    try {
+      const created = await apiClient.createOrganization(orgName);
+      feedbackArea.className = 'p-4 rounded-xl text-xs font-bold bg-emerald-50 border border-emerald-200 text-emerald-900 block text-center';
+      feedbackArea.textContent = `سازمان «${created.name}» با شناسه ${created.id.slice(0, 8)} در پایگاه داده ثبت شد.`;
+      await authService.restoreBackendSession();
+    } catch (err) {
+      const apiErr = err instanceof ApiError ? err : null;
+      feedbackArea.className = 'p-4 rounded-xl text-xs font-bold bg-red-50 border border-red-200 text-red-900 block text-center';
+      if (apiErr && apiErr.status === 401) {
+        feedbackArea.textContent = 'ثبت سازمان در پایگاه داده نیازمند ورود قبلی با حساب کاربری معتبر است. لطفاً ابتدا از صفحه ورود وارد شوید.';
+      } else {
+        feedbackArea.textContent = (err as Error).message || 'خطا در ارتباط با سرویس ثبت سازمان.';
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
   });
 
   card.appendChild(form);

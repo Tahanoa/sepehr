@@ -14,11 +14,11 @@ export function createPublicFooter(): HTMLElement {
   });
 
   const grid = createElement('div', {
-    className: 'grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-white/10',
+    className: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pb-12 border-b border-white/10',
   });
 
   // Column 1: Brand Info
-  const col1 = createElement('div', { className: 'space-y-4 md:col-span-1' });
+  const col1 = createElement('div', { className: 'public-footer-card space-y-4' });
   const brandTitle = createElement('div', { className: 'flex items-center gap-3' });
   brandTitle.innerHTML = `
     <div class="w-10 h-10 rounded-xl bg-brand-amber flex items-center justify-center text-gray-900 font-bold text-xl shadow-md">
@@ -34,7 +34,7 @@ export function createPublicFooter(): HTMLElement {
   col1.appendChild(brandDesc);
 
   // Column 2: Plans Quick Links
-  const col2 = createElement('div', { className: 'space-y-3' });
+  const col2 = createElement('div', { className: 'public-footer-card space-y-3' });
   col2.innerHTML = `
     <h3 class="text-base font-bold text-brand-amber mb-4">طرح‌های آموزشی</h3>
     <ul class="space-y-2.5 text-sm text-gray-300">
@@ -46,7 +46,7 @@ export function createPublicFooter(): HTMLElement {
   `;
 
   // Column 3: Navigation Links
-  const col3 = createElement('div', { className: 'space-y-3' });
+  const col3 = createElement('div', { className: 'public-footer-card space-y-3' });
   col3.innerHTML = `
     <h3 class="text-base font-bold text-brand-amber mb-4">دسترسی سریع</h3>
     <ul class="space-y-2.5 text-sm text-gray-300">
@@ -58,7 +58,7 @@ export function createPublicFooter(): HTMLElement {
   `;
 
   // Column 4: Legal & Contact
-  const col4 = createElement('div', { className: 'space-y-3' });
+  const col4 = createElement('div', { className: 'public-footer-card space-y-3' });
   col4.innerHTML = `
     <h3 class="text-base font-bold text-brand-amber mb-4">قوانین و پشتیبانی</h3>
     <ul class="space-y-2.5 text-sm text-gray-300">

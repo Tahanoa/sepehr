@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "owner": "ahura",
+  "algorithm": "Ed25519+Argon2id+BLAKE3",
+  "kdf_salt_hex": "131ad344b8d3b8723d053dd7bc516005",
+  "ed25519_public_key_hex": "ddb7a030310484ed8154f50db06b5dde5e6cf5634525a9ea47d9a886676927c7"
+}

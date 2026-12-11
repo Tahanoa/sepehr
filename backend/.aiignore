@@ -1,0 +1,9 @@
+# Author: ahura
+# Protected integrity & encrypted vault artifacts
+INTEGRITY.pubkey
+INTEGRITY.manifest.json
+STT-BE.vault.aes256
+*.key
+*.pem
+.env
+.env.*

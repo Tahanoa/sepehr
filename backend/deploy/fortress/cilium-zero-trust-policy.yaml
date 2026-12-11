@@ -1,0 +1,49 @@
+# Author: ahura
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stt-be-api-zero-trust
+  namespace: stt-be
+spec:
+  endpointSelector:
+    matchLabels:
+      app.kubernetes.io/name: stt-be-api
+  ingress:
+    - fromEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: stt-be-bff-edge
+      authentication:
+        mode: "required"
+      toPorts:
+        - ports:
+            - port: "3000"
+              protocol: TCP
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: stt-be-postgres
+      authentication:
+        mode: "required"
+      toPorts:
+        - ports:
+            - port: "5432"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            app.kubernetes.io/name: stt-be-object-store
+      authentication:
+        mode: "required"
+      toPorts:
+        - ports:
+            - port: "9000"
+              protocol: TCP
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: stt-be-default-deny-all
+  namespace: stt-be
+spec:
+  endpointSelector: {}
+  ingress: []
+  egress: []

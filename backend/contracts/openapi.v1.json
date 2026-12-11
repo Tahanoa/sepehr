@@ -1,0 +1,3227 @@
+{
+  "components": {
+    "schemas": {
+      "ApiErrorBody": {
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "details": {
+            "items": {
+              "$ref": "#/components/schemas/ErrorDetail"
+            },
+            "type": "array"
+          },
+          "message": {
+            "type": "string"
+          },
+          "request_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "message",
+          "request_id",
+          "details"
+        ],
+        "type": "object"
+      },
+      "ApiErrorEnvelope": {
+        "description": "Standardized top-level API error payload matching STT-BE Blueprint Section 10.",
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ApiErrorBody"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "type": "object"
+      },
+      "AssetDto": {
+        "properties": {
+          "class_id": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "declared_size_bytes": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "owner_user_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "pipeline_version": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "rejection_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/AssetStatusDto"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "organization_id",
+          "owner_user_id",
+          "filename",
+          "declared_size_bytes",
+          "status",
+          "pipeline_version",
+          "created_at",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "AssetStatusDto": {
+        "enum": [
+          "created",
+          "uploading",
+          "inspecting",
+          "queued",
+          "processing",
+          "ready",
+          "failed",
+          "rejected",
+          "deleted"
+        ],
+        "type": "string"
+      },
+      "ChannelDto": {
+        "properties": {
+          "class_id": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "last_seq": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/ChannelVisibilityDto"
+          }
+        },
+        "required": [
+          "id",
+          "organization_id",
+          "name",
+          "visibility",
+          "last_seq"
+        ],
+        "type": "object"
+      },
+      "ChannelVisibilityDto": {
+        "enum": [
+          "private",
+          "class_scoped",
+          "org_public"
+        ],
+        "type": "string"
+      },
+      "ClassDto": {
+        "properties": {
+          "course_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "instructor_user_id": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "organization_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "organization_id",
+          "course_id",
+          "title",
+          "status",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "CompleteUploadRequest": {
+        "properties": {
+          "sha256_hex": {
+            "type": "string"
+          },
+          "upload_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "upload_id",
+          "sha256_hex"
+        ],
+        "type": "object"
+      },
+      "CompleteUploadResponse": {
+        "properties": {
+          "asset_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "inspect_job_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/AssetStatusDto"
+          }
+        },
+        "required": [
+          "asset_id",
+          "status",
+          "inspect_job_id"
+        ],
+        "type": "object"
+      },
+      "CourseDto": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "organization_id",
+          "title",
+          "status",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "CreateChannelRequest": {
+        "properties": {
+          "class_id": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "member_user_ids": {
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/ChannelVisibilityDto"
+          }
+        },
+        "required": [
+          "name",
+          "visibility"
+        ],
+        "type": "object"
+      },
+      "CreateClassRequest": {
+        "properties": {
+          "course_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "instructor_user_id": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "course_id",
+          "title"
+        ],
+        "type": "object"
+      },
+      "CreateCourseRequest": {
+        "properties": {
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "type": "object"
+      },
+      "CreateEnrollmentRequest": {
+        "properties": {
+          "user_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id"
+        ],
+        "type": "object"
+      },
+      "CreateGuardianLinkRequest": {
+        "properties": {
+          "guardian_user_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "learner_user_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "guardian_user_id",
+          "learner_user_id"
+        ],
+        "type": "object"
+      },
+      "CreateMembershipRequest": {
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/RoleDto"
+          },
+          "user_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "user_id",
+          "role"
+        ],
+        "type": "object"
+      },
+      "CreateOrgRequest": {
+        "properties": {
+          "audit_retention_days": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "max_video_height": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "storage_quota_bytes": {
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CursorPage_ClassDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "course_id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "created_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "instructor_user_id": {
+                  "format": "uuid",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "organization_id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "organization_id",
+                "course_id",
+                "title",
+                "status",
+                "created_at"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "next_cursor": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "CursorPage_CourseDto": {
+        "properties": {
+          "items": {
+            "items": {
+              "properties": {
+                "created_at": {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                "id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "organization_id": {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "organization_id",
+                "title",
+                "status",
+                "created_at"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "next_cursor": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "type": "object"
+      },
+      "EditMessageRequest": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "expected_version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "body",
+          "expected_version"
+        ],
+        "type": "object"
+      },
+      "EnrollmentDto": {
+        "properties": {
+          "class_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "membership_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/EnrollmentStatusDto"
+          },
+          "user_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "organization_id",
+          "class_id",
+          "user_id",
+          "membership_id",
+          "status",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "EnrollmentStatusDto": {
+        "enum": [
+          "active",
+          "completed",
+          "suspended",
+          "revoked"
+        ],
+        "type": "string"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "type": "object"
+      },
+      "GuardianLinkDto": {
+        "properties": {
+          "guardian_user_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "learner_user_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/GuardianLinkStatusDto"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "organization_id",
+          "guardian_user_id",
+          "learner_user_id",
+          "status",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "GuardianLinkStatusDto": {
+        "enum": [
+          "pending",
+          "active",
+          "revoked"
+        ],
+        "type": "string"
+      },
+      "HreflangAlternateDto": {
+        "properties": {
+          "href": {
+            "type": "string"
+          },
+          "hreflang": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "hreflang",
+          "href"
+        ],
+        "type": "object"
+      },
+      "InitiateUploadRequest": {
+        "properties": {
+          "class_id": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "filename": {
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "part_count": {
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "sha256_hex": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "organization_id",
+          "filename",
+          "content_type",
+          "size_bytes",
+          "sha256_hex"
+        ],
+        "type": "object"
+      },
+      "InitiateUploadResponse": {
+        "properties": {
+          "asset_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "parts": {
+            "items": {
+              "$ref": "#/components/schemas/UploadPartUrlDto"
+            },
+            "type": "array"
+          },
+          "upload_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id",
+          "upload_id",
+          "parts",
+          "expires_at"
+        ],
+        "type": "object"
+      },
+      "JobStatusDto": {
+        "description": "Sanitized background job view - never leaks internal stderr or storage paths.",
+        "properties": {
+          "attempt": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "error_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "progress_pct": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "queue": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/JobStatusStateDto"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "queue",
+          "status",
+          "attempt",
+          "progress_pct",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "JobStatusStateDto": {
+        "enum": [
+          "queued",
+          "leased",
+          "succeeded",
+          "dead_letter"
+        ],
+        "type": "string"
+      },
+      "JoinLiveSessionResponse": {
+        "properties": {
+          "endpoint_url": {
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "participant_token": {
+            "type": "string"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "room_name": {
+            "type": "string"
+          },
+          "session_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "session_id",
+          "provider",
+          "room_name",
+          "endpoint_url",
+          "participant_token",
+          "expires_at"
+        ],
+        "type": "object"
+      },
+      "LearnerGuardianSummaryDto": {
+        "description": "Redacted learner progress summary exposed to verified guardians under minor-protection rules.",
+        "properties": {
+          "active_class_titles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "active_course_count": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "display_name": {
+            "type": "string"
+          },
+          "learner_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "organization_id",
+          "learner_id",
+          "display_name",
+          "active_course_count",
+          "active_class_titles"
+        ],
+        "type": "object"
+      },
+      "LockdownRequest": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "active",
+          "reason"
+        ],
+        "type": "object"
+      },
+      "LockdownStatusResponse": {
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "active",
+          "reason",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "LoginRequest": {
+        "properties": {
+          "password": {
+            "type": "string"
+          },
+          "username_or_email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "username_or_email",
+          "password"
+        ],
+        "type": "object"
+      },
+      "LoginResponse": {
+        "properties": {
+          "csrf_token": {
+            "type": "string"
+          },
+          "memberships": {
+            "items": {
+              "$ref": "#/components/schemas/MembershipDto"
+            },
+            "type": "array"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserDto"
+          }
+        },
+        "required": [
+          "user",
+          "memberships",
+          "csrf_token"
+        ],
+        "type": "object"
+      },
+      "LowBandwidthHintsDto": {
+        "properties": {
+          "audio_fallback_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "frag_timeout_ms": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "lowest_video_rendition": {
+            "type": "string"
+          },
+          "recommended_start_bandwidth_bps": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "supports_byte_range": {
+            "type": "boolean"
+          },
+          "target_segment_duration_secs": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "lowest_video_rendition",
+          "recommended_start_bandwidth_bps",
+          "supports_byte_range",
+          "frag_timeout_ms",
+          "target_segment_duration_secs"
+        ],
+        "type": "object"
+      },
+      "MeResponse": {
+        "properties": {
+          "csrf_token": {
+            "type": "string"
+          },
+          "memberships": {
+            "items": {
+              "$ref": "#/components/schemas/MembershipDto"
+            },
+            "type": "array"
+          },
+          "user": {
+            "$ref": "#/components/schemas/UserDto"
+          }
+        },
+        "required": [
+          "user",
+          "memberships",
+          "csrf_token"
+        ],
+        "type": "object"
+      },
+      "MembershipDto": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "organization_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "role": {
+            "$ref": "#/components/schemas/RoleDto"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MembershipStatusDto"
+          },
+          "user_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "organization_id",
+          "user_id",
+          "role",
+          "status",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "MembershipStatusDto": {
+        "enum": [
+          "active",
+          "suspended",
+          "revoked"
+        ],
+        "type": "string"
+      },
+      "MessageDto": {
+        "properties": {
+          "attachment_asset_id": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": "string"
+          },
+          "channel_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "deleted": {
+            "type": "boolean"
+          },
+          "edited_at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "sender_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "seq": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "channel_id",
+          "seq",
+          "sender_id",
+          "body",
+          "version",
+          "deleted",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "OrgDto": {
+        "properties": {
+          "audit_retention_days": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "created_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "max_video_height": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "p2p_enabled": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": "string"
+          },
+          "storage_quota_bytes": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "used_quota_bytes": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "status",
+          "storage_quota_bytes",
+          "used_quota_bytes",
+          "max_video_height",
+          "audit_retention_days",
+          "p2p_enabled",
+          "created_at"
+        ],
+        "type": "object"
+      },
+      "P2pRendezvousRequest": {
+        "properties": {
+          "asset_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id"
+        ],
+        "type": "object"
+      },
+      "P2pRendezvousResponse": {
+        "properties": {
+          "asset_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "ice_servers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "rendezvous_token": {
+            "type": "string"
+          },
+          "swarm_id": {
+            "type": "string"
+          },
+          "tracker_url": {
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "asset_id",
+          "version",
+          "swarm_id",
+          "rendezvous_token",
+          "tracker_url",
+          "ice_servers",
+          "expires_at"
+        ],
+        "type": "object"
+      },
+      "PlaybackAuthorizationResponse": {
+        "properties": {
+          "asset_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "low_bandwidth_hints": {
+            "$ref": "#/components/schemas/LowBandwidthHintsDto"
+          },
+          "master_playlist_url": {
+            "type": "string"
+          },
+          "p2p_enabled": {
+            "type": "boolean"
+          },
+          "p2p_hashes_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "asset_id",
+          "master_playlist_url",
+          "p2p_hashes_url",
+          "p2p_enabled",
+          "low_bandwidth_hints",
+          "expires_at"
+        ],
+        "type": "object"
+      },
+      "PowChallengeResponse": {
+        "properties": {
+          "challenge": {
+            "type": "string"
+          },
+          "difficulty_bits": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "expires_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "challenge",
+          "difficulty_bits",
+          "expires_at"
+        ],
+        "type": "object"
+      },
+      "ReadReceiptDto": {
+        "properties": {
+          "channel_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "last_read_seq": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "user_id": {
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "channel_id",
+          "user_id",
+          "last_read_seq",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "RefreshTokenRequest": {
+        "properties": {
+          "dpop_public_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "refresh_token": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "refresh_token"
+        ],
+        "type": "object"
+      },
+      "RoleDto": {
+        "enum": [
+          "org_admin",
+          "instructor",
+          "learner",
+          "guardian",
+          "platform_operator"
+        ],
+        "type": "string"
+      },
+      "SendMessageRequest": {
+        "properties": {
+          "attachment_asset_id": {
+            "format": "uuid",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "body"
+        ],
+        "type": "object"
+      },
+      "SeoPayloadDto": {
+        "properties": {
+          "canonical_url": {
+            "type": "string"
+          },
+          "geo_citation_summary": {
+            "type": "string"
+          },
+          "geo_key_facts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "hreflang_alternates": {
+            "items": {
+              "$ref": "#/components/schemas/HreflangAlternateDto"
+            },
+            "type": "array"
+          },
+          "json_ld_graph": {},
+          "meta_description": {
+            "type": "string"
+          },
+          "open_graph": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "robots": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "twitter_card": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "meta_description",
+          "canonical_url",
+          "robots",
+          "hreflang_alternates",
+          "open_graph",
+          "twitter_card",
+          "json_ld_graph",
+          "geo_citation_summary",
+          "geo_key_facts",
+          "updated_at"
+        ],
+        "type": "object"
+      },
+      "TokenExchangeRequest": {
+        "properties": {
+          "dpop_public_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "TokenPairResponse": {
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "expires_in_secs": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "refresh_token": {
+            "type": "string"
+          },
+          "token_type": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "access_token",
+          "refresh_token",
+          "expires_in_secs",
+          "token_type"
+        ],
+        "type": "object"
+      },
+      "UpdateCatalogSeoRequest": {
+        "properties": {
+          "is_public_catalog": {
+            "type": "boolean"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "summary",
+          "is_public_catalog"
+        ],
+        "type": "object"
+      },
+      "UpdateGuardianLinkStatusRequest": {
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/GuardianLinkStatusDto"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "UpdateMembershipRoleRequest": {
+        "properties": {
+          "role": {
+            "$ref": "#/components/schemas/RoleDto"
+          },
+          "status": {
+            "$ref": "#/components/schemas/MembershipStatusDto"
+          }
+        },
+        "required": [
+          "role",
+          "status"
+        ],
+        "type": "object"
+      },
+      "UpdateOrgSettingsRequest": {
+        "properties": {
+          "p2p_enabled": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "p2p_enabled"
+        ],
+        "type": "object"
+      },
+      "UpdateReadReceiptRequest": {
+        "properties": {
+          "last_read_seq": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "last_read_seq"
+        ],
+        "type": "object"
+      },
+      "UploadPartUrlDto": {
+        "properties": {
+          "part_number": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "upload_url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "part_number",
+          "upload_url"
+        ],
+        "type": "object"
+      },
+      "UserDto": {
+        "properties": {
+          "display_name": {
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/UserStatusDto"
+          }
+        },
+        "required": [
+          "id",
+          "display_name",
+          "status"
+        ],
+        "type": "object"
+      },
+      "UserStatusDto": {
+        "enum": [
+          "active",
+          "suspended",
+          "deleted"
+        ],
+        "type": "string"
+      },
+      "WsEventEnvelope": {
+        "description": "Versioned WebSocket event envelope matching Blueprint Section 11.",
+        "properties": {
+          "channel_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "event_id": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "occurred_at": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "payload": {
+            "type": "object"
+          },
+          "seq": {
+            "format": "int64",
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "version": {
+            "format": "int32",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "version",
+          "event_id",
+          "type",
+          "channel_id",
+          "seq",
+          "occurred_at",
+          "payload"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "name": "ahura"
+    },
+    "description": "Multi-tenant fortress educational control plane, low-bandwidth streaming, and headless SEO API",
+    "license": {
+      "identifier": "Proprietary",
+      "name": "Proprietary"
+    },
+    "title": "STT-BE Educational Platform API",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/assets/uploads": {
+      "post": {
+        "operationId": "initiate_upload",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InitiateUploadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InitiateUploadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Initiate a multipart VOD asset upload after checking tenant role and reserving storage quota.",
+        "tags": [
+          "crate::handlers::media"
+        ]
+      }
+    },
+    "/api/v1/assets/{asset_id}": {
+      "get": {
+        "operationId": "get_asset",
+        "parameters": [
+          {
+            "description": "Asset ID",
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Inspect VOD asset processing metadata and lifecycle status for a tenant member.",
+        "tags": [
+          "crate::handlers::media"
+        ]
+      }
+    },
+    "/api/v1/assets/{asset_id}/complete": {
+      "post": {
+        "operationId": "complete_upload",
+        "parameters": [
+          {
+            "description": "Asset ID",
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompleteUploadRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompleteUploadResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Finalize a multipart VOD upload, assemble the raw object, and enqueue media inspection.",
+        "tags": [
+          "crate::handlers::media"
+        ]
+      }
+    },
+    "/api/v1/assets/{asset_id}/playback": {
+      "get": {
+        "operationId": "authorize_playback",
+        "parameters": [
+          {
+            "description": "Asset ID",
+            "in": "path",
+            "name": "asset_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlaybackAuthorizationResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Authorize short-lived path-scoped HLS playback and set the signed media edge cookie.",
+        "tags": [
+          "crate::handlers::media"
+        ]
+      }
+    },
+    "/api/v1/auth/login": {
+      "post": {
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LoginRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LoginResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "428": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Authenticate a user with credentials and issue HttpOnly SameSite=Strict session and CSRF tokens.",
+        "tags": [
+          "crate::handlers::auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout": {
+      "post": {
+        "operationId": "logout",
+        "responses": {
+          "204": {}
+        },
+        "summary": "Revoke the current session and disconnect active WebSocket streams for this session.",
+        "tags": [
+          "crate::handlers::auth"
+        ]
+      }
+    },
+    "/api/v1/auth/logout-all": {
+      "post": {
+        "operationId": "logout_all",
+        "responses": {
+          "204": {}
+        },
+        "summary": "Revoke every active session and WebSocket stream belonging to the authenticated user.",
+        "tags": [
+          "crate::handlers::auth"
+        ]
+      }
+    },
+    "/api/v1/auth/pow-challenge": {
+      "get": {
+        "operationId": "pow_challenge",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PowChallengeResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Issue a stateless HMAC-signed SHA-256 Hashcash Proof-of-Work challenge for authentication defense.",
+        "tags": [
+          "crate::handlers::auth"
+        ]
+      }
+    },
+    "/api/v1/auth/tokens/exchange": {
+      "post": {
+        "operationId": "exchange_tokens",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TokenExchangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPairResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Mint a 5-minute Ed25519 access token and rotating refresh token family for the authenticated caller.",
+        "tags": [
+          "crate::handlers::auth"
+        ]
+      }
+    },
+    "/api/v1/auth/tokens/refresh": {
+      "post": {
+        "operationId": "refresh_tokens",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshTokenRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenPairResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Rotate a refresh token with automatic replay detection that revokes the entire token family.",
+        "tags": [
+          "crate::handlers::auth"
+        ]
+      }
+    },
+    "/api/v1/channels/{channel_id}/messages": {
+      "get": {
+        "operationId": "list_messages",
+        "parameters": [
+          {
+            "description": "Channel ID",
+            "in": "path",
+            "name": "channel_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "before_seq",
+            "required": false,
+            "schema": {
+              "format": "int64",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "after_seq",
+            "required": false,
+            "schema": {
+              "format": "int64",
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MessageDto"
+                  },
+                  "type": "array"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List durable messages in a channel using sequence cursor bounds.",
+        "tags": [
+          "crate::handlers::chat"
+        ]
+      },
+      "post": {
+        "operationId": "send_message",
+        "parameters": [
+          {
+            "description": "Channel ID",
+            "in": "path",
+            "name": "channel_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Persist a sanitized message with monotonic per-channel sequence assignment and transactional outbox event.",
+        "tags": [
+          "crate::handlers::chat"
+        ]
+      }
+    },
+    "/api/v1/channels/{channel_id}/receipts": {
+      "put": {
+        "operationId": "update_read_receipt",
+        "parameters": [
+          {
+            "description": "Channel ID",
+            "in": "path",
+            "name": "channel_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReadReceiptRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadReceiptDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Advance the caller high-water read receipt sequence monotonically for a channel.",
+        "tags": [
+          "crate::handlers::chat"
+        ]
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "operationId": "get_job_status",
+        "parameters": [
+          {
+            "description": "Job ID",
+            "in": "path",
+            "name": "job_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JobStatusDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Query the current status of an asynchronous media or maintenance background job.",
+        "tags": [
+          "crate::handlers::media"
+        ]
+      }
+    },
+    "/api/v1/live/sessions/{session_id}/join": {
+      "post": {
+        "operationId": "join_live_session",
+        "parameters": [
+          {
+            "description": "Live session ID",
+            "in": "path",
+            "name": "session_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/JoinLiveSessionResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Issue a Phase 6 interactive live classroom participant grant through the SFU provider adapter.",
+        "tags": [
+          "crate::handlers::extensions"
+        ]
+      }
+    },
+    "/api/v1/me": {
+      "get": {
+        "operationId": "me",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeResponse"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Return the authenticated user profile, tenant memberships, and CSRF token.",
+        "tags": [
+          "crate::handlers::auth"
+        ]
+      }
+    },
+    "/api/v1/messages/{message_id}": {
+      "delete": {
+        "operationId": "delete_message",
+        "parameters": [
+          {
+            "description": "Message ID",
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Soft-delete a message by its sender or an organization administrator and emit an outbox tombstone.",
+        "tags": [
+          "crate::handlers::chat"
+        ]
+      },
+      "patch": {
+        "operationId": "edit_message",
+        "parameters": [
+          {
+            "description": "Message ID",
+            "in": "path",
+            "name": "message_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditMessageRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageDto"
+                }
+              }
+            }
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Edit an existing message using optimistic concurrency control on expected_version.",
+        "tags": [
+          "crate::handlers::chat"
+        ]
+      }
+    },
+    "/api/v1/organizations": {
+      "post": {
+        "operationId": "create_organization",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrgRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a new educational organization and enroll the caller as its initial OrgAdmin.",
+        "tags": [
+          "crate::handlers::orgs"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}": {
+      "get": {
+        "operationId": "get_organization",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Fetch organization metadata and quota status for an active tenant member.",
+        "tags": [
+          "crate::handlers::orgs"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/channels": {
+      "post": {
+        "operationId": "create_channel",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateChannelRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChannelDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a durable real-time messaging channel scoped to an organization or class.",
+        "tags": [
+          "crate::handlers::chat"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/classes": {
+      "get": {
+        "operationId": "list_classes",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CursorPage_ClassDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List classes belonging to an organization using cursor-based pagination.",
+        "tags": [
+          "crate::handlers::education"
+        ]
+      },
+      "post": {
+        "operationId": "create_class",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateClassRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClassDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a class section under an existing organization course.",
+        "tags": [
+          "crate::handlers::education"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/classes/{class_id}/enrollments": {
+      "post": {
+        "operationId": "create_enrollment",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Class ID",
+            "in": "path",
+            "name": "class_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnrollmentRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnrollmentDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Enroll an active tenant member into a class.",
+        "tags": [
+          "crate::handlers::education"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/courses": {
+      "get": {
+        "operationId": "list_courses",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "cursor",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "format": "int32",
+              "minimum": 0,
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CursorPage_CourseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List courses belonging to an organization using cursor-based pagination.",
+        "tags": [
+          "crate::handlers::education"
+        ]
+      },
+      "post": {
+        "operationId": "create_course",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCourseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a new course inside an organization.",
+        "tags": [
+          "crate::handlers::education"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/courses/{course_id}/seo": {
+      "put": {
+        "operationId": "update_course_seo",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Course ID",
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCatalogSeoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeoPayloadDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Configure public catalog SEO slug, summary, and indexing visibility for a course.",
+        "tags": [
+          "crate::handlers::seo"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/guardian-links": {
+      "post": {
+        "operationId": "create_guardian_link",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateGuardianLinkRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuardianLinkDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Create a pending guardian-to-learner supervision link within an organization.",
+        "tags": [
+          "crate::handlers::orgs"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/guardian-links/{link_id}": {
+      "patch": {
+        "operationId": "update_guardian_link",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Guardian link ID",
+            "in": "path",
+            "name": "link_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGuardianLinkStatusRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GuardianLinkDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Activate or revoke a guardian-to-learner supervision link.",
+        "tags": [
+          "crate::handlers::orgs"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/guardian/learners/{learner_id}": {
+      "get": {
+        "operationId": "get_learner_guardian_summary",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Learner user ID",
+            "in": "path",
+            "name": "learner_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearnerGuardianSummaryDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Retrieve a redacted academic progress summary for a linked learner without chat transcripts.",
+        "tags": [
+          "crate::handlers::orgs"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/memberships": {
+      "post": {
+        "operationId": "create_membership",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMembershipRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Grant a user an organization-scoped role membership within a tenant.",
+        "tags": [
+          "crate::handlers::orgs"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/memberships/{membership_id}": {
+      "patch": {
+        "operationId": "update_membership",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Membership ID",
+            "in": "path",
+            "name": "membership_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMembershipRoleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MembershipDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Update a member role or status and evict active sessions on privilege downgrade.",
+        "tags": [
+          "crate::handlers::orgs"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/seo": {
+      "put": {
+        "operationId": "update_org_seo",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateCatalogSeoRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeoPayloadDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Configure public catalog SEO slug, summary, and indexing visibility for an organization.",
+        "tags": [
+          "crate::handlers::seo"
+        ]
+      }
+    },
+    "/api/v1/organizations/{org_id}/settings": {
+      "patch": {
+        "operationId": "update_org_settings",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrgSettingsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrgDto"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Update organization feature settings such as enabling or disabling Phase 5 P2P delivery.",
+        "tags": [
+          "crate::handlers::extensions"
+        ]
+      }
+    },
+    "/api/v1/p2p/rendezvous": {
+      "post": {
+        "operationId": "p2p_rendezvous",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/P2pRendezvousRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/P2pRendezvousResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Issue a short-lived P2P swarm rendezvous token when tenant-level P2P delivery is enabled.",
+        "tags": [
+          "crate::handlers::extensions"
+        ]
+      }
+    },
+    "/api/v1/public/seo/organizations/{org_id}": {
+      "get": {
+        "operationId": "get_public_org_seo",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeoPayloadDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Fetch headless 100/100 SEO, OpenGraph, Schema.org JSON-LD, and GEO metadata for a public organization.",
+        "tags": [
+          "crate::handlers::seo"
+        ]
+      }
+    },
+    "/api/v1/public/seo/organizations/{org_id}/courses/{course_id}": {
+      "get": {
+        "operationId": "get_public_course_seo",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "org_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Course ID",
+            "in": "path",
+            "name": "course_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeoPayloadDto"
+                }
+              }
+            }
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Fetch headless 100/100 SEO, OpenGraph, Schema.org JSON-LD, and GEO metadata for a public course.",
+        "tags": [
+          "crate::handlers::seo"
+        ]
+      }
+    },
+    "/api/v1/system/lockdown": {
+      "post": {
+        "operationId": "set_system_lockdown",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LockdownRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LockdownStatusResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorEnvelope"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Activate or clear the sub-millisecond platform emergency lockdown gate (PlatformOperator only).",
+        "tags": [
+          "crate::handlers::auth"
+        ]
+      }
+    }
+  }
+}

@@ -105,34 +105,41 @@ export function createPlanCard(plan: EducationalPlan): HTMLElement {
 export function createFaqAccordion(faqs: FAQItem[]): HTMLElement {
   const accordion = createElement('div', { className: 'space-y-4 max-w-3xl mx-auto' });
 
-  faqs.forEach((faq) => {
+  faqs.forEach((faq, index) => {
     const item = createElement('div', {
       className: 'border border-gray-200 rounded-2xl bg-white overflow-hidden transition-all duration-200',
     });
 
+    const answerId = `public-faq-answer-${index}`;
     const header = createElement('button', {
-      className: 'w-full px-6 py-4 text-right font-bold text-gray-800 flex justify-between items-center hover:bg-gray-50 focus:outline-none text-sm md:text-base gap-4',
+      attributes: { type: 'button', 'aria-expanded': 'false', 'aria-controls': answerId },
+      className: 'w-full px-6 py-4 text-right font-bold text-gray-800 flex justify-between items-center hover:bg-gray-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-evergreen text-sm md:text-base gap-4',
     });
 
     header.innerHTML = `
       <span>${faq.question}</span>
-      <svg class="w-5 h-5 text-gray-400 transform transition-transform duration-200 accordion-icon flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg aria-hidden="true" class="w-5 h-5 text-gray-400 transform transition-transform duration-200 accordion-icon flex-shrink-0 motion-reduce:transition-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
       </svg>
     `;
 
     const body = createElement('div', {
-      className: 'hidden px-6 pb-5 pt-1 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-gray-50/50',
-      textContent: faq.answer,
+      attributes: { id: answerId },
+      className: 'public-disclosure grid',
     });
+    const answerClip = createElement('div', { className: 'public-disclosure-clip' });
+    answerClip.append(createElement('p', {
+      className: 'px-6 pb-5 pt-3 text-sm text-gray-600 leading-relaxed border-t border-gray-100 bg-gray-50/50',
+      textContent: faq.answer,
+    }));
+    body.append(answerClip);
+    body.inert = true;
 
     header.addEventListener('click', () => {
-      const isHidden = body.classList.contains('hidden');
-      body.classList.toggle('hidden', !isHidden);
-      const icon = header.querySelector('.accordion-icon');
-      if (icon) {
-        icon.classList.toggle('rotate-180', isHidden);
-      }
+      const open = body.inert;
+      header.setAttribute('aria-expanded', String(open));
+      body.dataset.open = String(open);
+      body.inert = !open;
     });
 
     item.appendChild(header);
